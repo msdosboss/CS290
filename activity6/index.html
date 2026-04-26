@@ -1,0 +1,89 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Byte Bistro</title>
+        <link rel="stylesheet" href="styles/style.css">
+        <link rel="stylesheet" href="styles/style-custom-toddjac.css">
+    </head>
+    <body>
+        <header>
+            <h1>Byte Bistro</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h2>Location</h2>
+            <p>987 Easy Street Corvallis Oregon</p>
+            <h3>Hours of Operation</h3>
+            <ul>
+                <li>Mon-Fri 11 Am - 8 Pm</li>
+                <li>Sat-Sun 9 Am - 9 Pm</li>
+            </ul>
+
+            <br>
+            <img width="500" src="images/bistro.jpg" style="max-width: none;">
+            <br>
+
+            <div class="info-container">
+                <div class="hours-display">
+                    <h3>Hours & Delivery</h3>
+                    <p>HOUR INFO</p>
+                    <ul>
+                        <li>Monday-Thursday 10am-5pm</li>
+                        <li>Friday-Saturday 10am-4pm</li>
+                        <li>Sunday 11am-3pm</li>
+                    </ul>
+                </div>
+                <div class="map-display">
+                    <input type="radio" name="city" id="city-city1" checked>
+                    <label for="city-city1">Corvallis</label>
+                    <input type="radio" name="city" id="city-city2">
+                    <label for="city-city2">Ireland</label>
+                    <input type="radio" name="city" id="city-city3">
+                    <label for="city-city3">New York</label>
+                    <div class="map-box city1-box">
+                        <div class="map-label">987 Easy Street, Corvallis</div>
+                        <!--
+                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
+                        -->
+                        <a href="https://www.google.com/maps/d/u/1/edit?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&usp=sharing" target="_blank">
+                            <img src="images/map-city1.png" class="city-map">
+                        </a>
+                    </div>
+                    <div class="map-box city2-box">
+                        <div class="map-label">123 Aungier st, Dublin</div>
+                        <!--
+                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
+                        -->
+                        <a href="https://www.google.com/maps/d/u/1/edit?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&usp=sharing" target="_blank">
+                            <img src="images/map-city2.png" class="city-map">
+                        </a>
+                    </div>
+                    <div class="map-box city3-box">
+                        <div class="map-label">123 Time Square New York, New York</div>
+                        <!--
+                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
+                        -->
+                        <a href="https://www.google.com/maps/d/u/1/edit?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&usp=sharing" target="_blank">
+                            <img src="images/map-city3.png" class="city-map">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <footer>
+            <p>Phone Number: 123-456-7890</p>
+            <p>&copy; GPL 3</p>
+            <p>Website Created by Jacob Todd</p>
+        </footer>
+    </body>
+</html>

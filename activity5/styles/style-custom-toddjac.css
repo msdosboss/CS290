@@ -1,0 +1,68 @@
+#entree-table {
+  border: 2px solid red;
+  padding: 20px;
+  background-color: blue;
+}
+
+#beverage-table {
+  background-color: green;
+}
+
+#dessert-table {
+  background-color: orange;
+}
+
+.dessert-img {
+  width: 80px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+fieldset {
+  border: 2px solid #fe1140;
+  padding: 25px;
+  margin-bottom: 10px;
+}
+
+legend {
+  font-weight: bold;
+  color: #FF00FF;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 30px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  overflow: hidden;
+  border: 1px solid green;
+  background-color: grey;
+}
+
+nav li {
+  float: left;
+}
+
+nav li a {
+  display: block;
+  color: purple;
+  text-align: center;
+  padding: 12px;
+  text-decoration: none;
+}
+
+nav li a:hover:not(.active) {
+  background-color: #02f33f;
+}
+
+nav li a.active {
+  color: white;
+  background-color: #fedcba;
+}
+

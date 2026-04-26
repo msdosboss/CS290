@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Demo – Event Registration</title>
+</head>
+<body>
+
+  <h1>🎟️ Event Registration Form</h1>
+  <p>This sample form demonstrates common HTML5 input types and form controls.</p>
+
+  <form method="post" action="submit.php">
+
+    <!-- Text input -->
+    <fieldset>
+      <legend>👤 Personal Information</legend>
+
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Jane Doe" required>
+      <br><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <br><br>
+
+      <label for="phone">Phone (Optional):</label>
+      <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+    </fieldset>
+
+    <!-- Select menu -->
+    <fieldset>
+      <legend>📚 Session Preferences</legend>
+
+      <label for="session">Choose a Session:</label>
+      <select id="session" name="session" required>
+        <option value="" disabled selected>-- Select a session --</option>
+        <option value="morning">Morning Workshop</option>
+        <option value="afternoon">Afternoon Seminar</option>
+        <option value="evening">Evening Networking</option>
+      </select>
+      <br><br>
+
+      <!-- Checkboxes -->
+      <p>Topics of Interest (check all that apply):</p>
+      <input type="checkbox" id="ai" name="topics" value="AI">
+      <label for="ai">Artificial Intelligence</label><br>
+
+      <input type="checkbox" id="web" name="topics" value="WebDev">
+      <label for="web">Web Development</label><br>
+
+      <input type="checkbox" id="data" name="topics" value="DataSci">
+      <label for="data">Data Science</label>
+    </fieldset>
+
+    <!-- Radio buttons -->
+    <fieldset>
+      <legend>🍽️ Lunch Preference</legend>
+      <input type="radio" id="veg" name="lunch" value="Vegetarian" required>
+      <label for="veg">Vegetarian</label><br>
+
+      <input type="radio" id="nonveg" name="lunch" value="Non-Vegetarian">
+      <label for="nonveg">Non-Vegetarian</label><br>
+
+      <input type="radio" id="vegan" name="lunch" value="Vegan">
+      <label for="vegan">Vegan</label>
+    </fieldset>
+
+    <!-- Date and time -->
+    <fieldset>
+      <legend>🕒 Scheduling</legend>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date" name="date" required>
+      <br><br>
+
+      <label for="time">Preferred Time:</label>
+      <input type="time" id="time" name="time" required>
+    </fieldset>
+
+    <!-- Textarea -->
+    <fieldset>
+      <legend>📝 Comments</legend>
+      <label for="comments">Any additional notes or accessibility needs:</label><br>
+      <textarea id="comments" name="comments" rows="4" cols="50" placeholder="Let us know if you need anything."></textarea>
+    </fieldset>
+
+    <!-- Submit -->
+    <br>
+    <input type="submit" value="Register">
+  </form>
+
+</body>
+</html>

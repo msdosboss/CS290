@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewpoint" content="width=device-width, intial-scale=1">
+        <title>Byte Bistro</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Byte Bistro</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <form method="post" action="order.php">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <p>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                    <label for="email">Email: </label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <label for="phone">Phone (Optional): </label>
+                    <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Food Order</legend>
+                <label for="entree">Entree</label>
+                <select id="entree" name="entree">
+                    <option value="Recursive Ravioli">Recursive Ravioli</option>
+                    <option value="Shepherd Pie">Shepherd Pie</option>
+                    <option value="Chicken Soup">Chicken Soup</option>
+                    <option value="Chicken Alfredo">Chicken Alfredo</option>
+                    <option value="Spaghetti">Spaghetti</option>
+                </select>
+                <label for="dessert">Dessert</label>
+                <select id="dessert" name="dessert">
+                    <option value="Waffle Dessert">Waffle Dessert</option>
+                    <option value="Chocolate Chip Cookie">Chocolate Chip Cookie</option>
+                </select>
+                <label for="beverage">Drink</label>
+                <select id="beverage" name="beverage">
+                    <option value="Coke">Coke</option>
+                    <option value="Lemonade">Lemonade</option>
+                    <option value="Coffee">Coffee</option>
+                </select>
+
+            </fieldset>
+            <fieldset>
+                <legend>Add-ons</legend>
+                <label for="sugar">Sugar</label>
+                <input type="checkbox" id="sugar" name="sugar">
+                <label for="cream">Cream</label>
+                <input type="checkbox" id="cream" name="cream">
+            </fieldset>
+
+            <label for="total">Price</label>
+            <input type="text" name="total" value="0.00$">
+            <br>
+            <input type="submit" value="Place Order">
+        </form>
+        <footer>
+            <p>Phone Number: 123-456-7890</p>
+            <p>&copy; GPL 3</p>
+            <p>Website Created by Jacob Todd</p>
+        </footer>
+
+    </body>
+</html>
