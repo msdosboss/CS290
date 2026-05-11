@@ -1,0 +1,140 @@
+#entree-table {
+  border: 2px solid red;
+  padding: 20px;
+  background-color: #797596;
+}
+
+#beverage-table {
+  background-color: #797596;
+}
+
+#dessert-table {
+  background-color: #797596;
+}
+
+.dessert-img {
+  width: 80px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+fieldset {
+  border: 2px solid #A1869E;
+  padding: 25px;
+  margin-bottom: 10px;
+}
+
+legend {
+  font-weight: bold;
+  color: #FF00FF;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  overflow: hidden;
+  border: 1px solid #A1869E;
+  background-color: #BBADA0;
+}
+
+nav li {
+  float: left;
+}
+
+nav li a {
+  display: block;
+  color: purple;
+  text-align: center;
+  padding: 12px;
+  text-decoration: none;
+}
+
+nav li a:hover:not(.active) {
+  background-color: #0B1D51;
+}
+
+nav li a.active {
+  color: white;
+  background-color: #0B1D51;
+}
+
+.info-container {
+  display: flex;
+  gap: Xrem;
+  align-items: flex-start;
+}
+
+.hours-display {
+  flex: 1;
+  padding: 1rem;
+}
+
+.map-display {
+  flex: 2;
+}
+
+.city1-box,
+.city2-box,
+.city3-box {
+  display: none;
+}
+
+#city-city1:checked ~ .city1-box,
+#city-city2:checked ~ .city2-box,
+#city-city3:checked ~ .city3-box {
+  display: block;
+}
+
+.city-map {
+  display: block;
+  margin: 0 auto;
+  width: 75%;
+  max-width: 1000px;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+}
+
+.city-map:hover {
+  transform: scale(1.05);
+}
+
+.map-box {
+  border: 15px solid #D1C6AD;
+  padding: 1rem;
+  margin: 2rem auto 0 1;
+  background-color: #797596;
+  border-radius: 30px;
+  max-width: 700px;
+  color: #797596;
+}
+
+.map-display label {
+  margin-right: 1rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.review-stars {
+  font-size: Xem;
+  color: goldenrod;
+  letter-spacing: Xem;
+}
+
+.review-text {
+  font-size: Xem;
+  padding: 1rem;
+  color: #BBADA0;
+}
+
+.review-name {
+  padding: 1rem;
+  font-size: 1rem;
+}

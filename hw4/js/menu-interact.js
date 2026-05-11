@@ -1,3 +1,7 @@
+let entrees = [];
+let beverages = [];
+let desserts = [];
+
 document.querySelectorAll('.menu-item').forEach(function(item) {
     item.addEventListener('click', handleItemClick);
 
@@ -26,35 +30,151 @@ function handleItemClick(event) {
     qtyInput.focus();
 }
 
+
 function confirmSelectedItem(event) {
-    event.stopPropagation();
+  event.stopPropagation();
 
-    const item = event.target.closest('.menu-item');
-    const name = item.dataset.name;
-    const qtyInput = item.querySelector('.qty-input');
-    const qty = qtyInput.value;
+  const item = event.target.closest('.menu-item');
 
-    console.log(`Updated quantity: ${name} x ${qty}`);
+  const name = item.dataset.name;
+  const price = parseFloat(item.dataset.price);
+  const category = item.dataset.category;
+
+  const qtyInput = item.querySelector('.qty-input');
+  const quantity = parseInt(qtyInput.value);
+
+  if(isNaN(quantity) || quantity < 1){
+      console.log("invalid quantity for item: " + name)
+      return;
+  }
+
+  const selectedItem = {
+    name: name,
+    price: price,
+    quantity: quantity
+  };
+
+  updateSelectedArray(category, selectedItem);
+  updateLiveOrder();
+
+  console.log(`Confirmed: ${name} x ${quantity}`);
+}
+
+function updateLiveOrder() {
+  updateList("entree-list", entrees);
+  updateList("beverage-list", beverages);
+  updateList("dessert-list", desserts);
+}
+
+function updateList(listId, items) {
+  const list = document.getElementById(listId);
+  list.innerHTML = "";
+
+  items.forEach(function(item) {
+    const li = document.createElement("li");
+    li.textContent = `${item.name} x ${item.quantity}`;
+    list.appendChild(li);
+  });
 }
 
 function removeSelectedItem(event) {
-    event.stopPropagation();
+  event.stopPropagation();
 
-    const item = event.target.closest('.menu-item');
-    const name = item.dataset.name;
+  const item = event.target.closest('.menu-item');
 
-    const qtyInput = item.querySelector('.qty-input');
-    const confirmBtn = item.querySelector('.confirm-btn');
-    const removeBtn = item.querySelector('.remove-btn');
+  const name = item.dataset.name;
+  const category = item.dataset.category;
 
-    qtyInput.value = '';
-    qtyInput.style.display = 'none';
-    confirmBtn.style.display = 'none';
-    removeBtn.style.display = 'none';
+  removeFromSelectedArray(category, name);
 
-    item.classList.remove('selected');
+  const qtyInput = item.querySelector('.qty-input');
+  const confirmBtn = item.querySelector('.confirm-btn');
+  const removeBtn = item.querySelector('.remove-btn');
 
-    console.log(`Removed item: ${name}`);
+  qtyInput.value = "";
+  qtyInput.style.display = "none";
+  confirmBtn.style.display = "none";
+  removeBtn.style.display = "none";
+
+  item.classList.remove("selected");
+
+  updateLiveOrder();
+
+  console.log(`Removed item: ${name}`);
 }
 
+function removeFromSelectedArray(category, name) {
 
+  if (category === "entree") {
+    // Remove the item from the entrees array
+    entrees = entrees.filter(function(item) {
+      return item.name !== name;
+    });
+
+  } 
+  else if (category === "beverage") {
+    beverages = beverages.filter(function(item) {
+      return item.name !== name;
+    });
+
+
+  } 
+  else if (category === "dessert") {
+    desserts = desserts.filter(function(item) {
+      return item.name !== name;
+    });
+  }
+}
+
+function updateSelectedArray(category, selectedItem) {
+
+    if (category === "entree") {
+
+        // Check whether this entrée is already in the entrees array
+        const existingItem = entrees.find(function(item) {
+            return item.name === selectedItem.name;
+        });
+
+        if (existingItem) {
+        // If it already exists, update the quantity
+            existingItem.quantity = selectedItem.quantity;
+        } 
+        else {
+            // If it does not exist yet, add it to the array
+            entrees.push(selectedItem);
+        }
+
+    } 
+    else if (category === "beverage") {
+        // Check whether this entrée is already in the entrees array
+        const existingItem = beverages.find(function(item) {
+            return item.name === selectedItem.name;
+        });
+
+        if (existingItem) {
+            // If it already exists, update the quantity
+            existingItem.quantity = selectedItem.quantity;
+        } 
+        else {
+            // If it does not exist yet, add it to the array
+            beverages.push(selectedItem);
+        }
+
+    } 
+    else if (category === "dessert") {
+        // Check whether this entrée is already in the entrees array
+        const existingItem = desserts.find(function(item) {
+            return item.name === selectedItem.name;
+        });
+
+        if (existingItem) {
+            // If it already exists, update the quantity
+            existingItem.quantity = selectedItem.quantity;
+        } 
+        else {
+            // If it does not exist yet, add it to the array
+            desserts.push(selectedItem);
+        }
+
+    }
+}

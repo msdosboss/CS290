@@ -30,7 +30,7 @@ const priceMap = {
     "Spaghetti": 15.00,
     "Waffle Dessert": 7.00,
     "Chocolate Chip Cookie": 2.00,
-    "Lemondae": 3.00,
+    "Lemonade": 3.00,
     "Coke": 1.00,
     "Coffee": 2.00,
     //"Sugar": 0.00,
@@ -83,17 +83,61 @@ function calculateSubtotal(order, prices) {
         }
     })
     order.addOns.forEach(addOn => {
-        if(prices[addOn] !== undefined){
-            subtotal += prices[addOn];
+        if(prices[addOn.name] !== undefined){
+            subtotal += prices[addOn.name];
         }
         else{
-            console.log("Invalid add-on: " + addOn);
+            console.log("Invalid add-on: " + addOn.name);
         }
     })
 
     return subtotal;
     
     //Repeat for drinks, desserts, and addOns (no quantity for addOns)
+}
+
+function getTodayDateString() {
+  const today = new Date();
+  return today.toISOString().split("T")[0];
+}
+
+function getSelectedAddOns() {
+  const addOnsList = document.querySelectorAll('input[name="addOns"]:checked');
+  const addOns = [];
+
+  addOnsList.forEach(function(item) {
+    addOns.push({
+      name: item.value,
+      price: parseFloat(item.dataset.price),
+      quantity: 1
+    });
+  });
+
+  return addOns;
+}
+
+function buildOrderObject() {
+  const selectedCity = document.querySelector('input[name="city"]:checked');
+  const selectedDiningMethod = document.querySelector('input[name="diningMethod"]:checked');
+
+  const diningMethod = selectedDiningMethod ? selectedDiningMethod.value : "pickup";
+
+  const order = {
+    customer: document.getElementById("customerName").value,
+    phone: document.getElementById("phone").value,
+    date: getTodayDateString(),
+    city: selectedCity.value, 
+    delivery: diningMethod === "delivery",
+    diningMethod: diningMethod,
+    tipPercent: parseFloat(document.getElementById("tipPercent").value),
+
+    entrees: entrees,
+    drinks: beverages,
+    desserts: desserts,
+    addOns: getSelectedAddOns()
+  };
+
+  return order;
 }
 
 function calculateTip(subtotal, percent) {
@@ -112,40 +156,54 @@ function printReceipt(order, prices, taxRates) {
     const deliveryCost = (subtotal > 0 && order.delivery) ? deliveryFee : 0;
     const total = subtotal + tip + tax + deliveryCost;
 
-    console.log("BYTE BISTRO RECEIPT – " + order.customer);
-    console.log("Date: " + order.date);
-    console.log("----------------------------------------");
+    let receipt = ""
+
+    receipt += "Date: " + order.date + "\n";
+    receipt += "----------------------------------------\n";
 
     if (Array.isArray(order.entrees)) {
     order.entrees.forEach(function(item) {
       const cost = prices[item.name] * item.quantity;
-      console.log("Entree: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2));
+      receipt += "Entree: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2) + "\n";
     });
     }
 
     if (Array.isArray(order.drinks)) {
     order.drinks.forEach(function(item) {
       const cost = prices[item.name] * item.quantity;
-      console.log("Drink: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2));
+      receipt += "Drink: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2) + "\n";
     });
     }
     if (Array.isArray(order.desserts)) {
     order.desserts.forEach(function(item) {
       const cost = prices[item.name] * item.quantity;
-      console.log("Dessert: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2));
+      receipt += "Dessert: " + item.name + " x" + item.quantity + " – $" + cost.toFixed(2) + "\n";
     });
     }
     order.addOns.forEach( function(item){
-            console.log("Addon: " + item + " - $" + prices[item]);
+            receipt += "Addon: " + item.name + " - $" + prices[item.name] + "\n";
         }
 
     )
 
-    console.log("SUBTOTAL: $" + subtotal.toFixed(2));
-    console.log("TIP: $" + tip.toFixed(2));
-    console.log("TAX: $" + tax.toFixed(2));
-    console.log("DELIVERY: $" + deliveryCost.toFixed(2));
-    console.log("TOTAL: $" + total.toFixed(2));
+    receipt += "SUBTOTAL: $" + subtotal.toFixed(2) + "\n";
+    receipt += "TIP: $" + tip.toFixed(2) + "\n";
+    receipt += "TAX: $" + tax.toFixed(2) + "\n";
+    receipt += "DELIVERY: $" + deliveryCost.toFixed(2) + "\n";
+    receipt += "TOTAL: $" + total.toFixed(2) + "\n";
+
+    console.log(receipt)
+    return receipt
+}
+
+function previewReceipt() {
+  const order = buildOrderObject();
+
+  const receipt = printReceipt(order, priceMap, taxRates);
+
+  document.getElementById("receiptOutput").textContent = receipt;
+
+  document.getElementById("orderJson").value = JSON.stringify(order);
 }
 
 
@@ -226,3 +284,12 @@ orders.forEach(function(order) {
   printReceipt(order, priceMap, taxRates);
 });
 */
+
+
+document.getElementById("previewBtn").addEventListener("click", previewReceipt);
+
+ document.querySelector("form").addEventListener("submit", function() {
+   const order = buildOrderObject();
+   document.getElementById("orderJson").value = JSON.stringify(order);
+     document.getElementById("taxRate").value = taxRates[order.city];
+ });

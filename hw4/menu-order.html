@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="styles/style.css">
         <link rel="stylesheet" href="styles/style-custom-toddjac.css">
         <link rel="stylesheet" href="styles/style-menu-toddjac.css">
+        <script src="js/process-orders.js" defer></script>
         <script src="js/menu-interact.js" defer></script>
     </head>
     <body>
@@ -15,8 +16,7 @@
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html" class=active>Menu</a></li>
-                    <li><a href="order.html">Order</a></li>
+                    <li><a href="menu-order.html" class=active>Menu-Order</a></li>
                     <li><a href="reviews.html">Reviews</a></li>
                 </ul>
             </nav>
@@ -168,12 +168,15 @@
 
                         <h3>Desserts</h3>
                         <ul id="dessert-list"></ul>
-                           <form method="post" action="order.php">
+
+                        <pre id="receiptOutput"></pre>
+                        <button id="previewBtn">Preview</button>
+                           <form method="post" action="https://web.engr.oregonstate.edu/~toddjac/CS290/hw4/menu-order.php" target=_blank>
                         <fieldset>
                             <legend>Personal Information</legend>
                             <p>
                                 <label for="name">Name</label>
-                                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                                <input type="text" id="customerName" name="name" placeholder="Jane Doe" required>
                                 <label for="email">Email: </label>
                                 <input type="email" id="email" name="email" placeholder="you@example.com" required>
                                 <label for="phone">Phone (Optional): </label>
@@ -182,41 +185,44 @@
                         </fieldset>
                         <fieldset>
                             <legend>Add-ons</legend>
-                            <label for="sugar">Sugar</label>
-                            <input type="checkbox" id="sugar" name="sugar">
+                            <label for="Sugar">Sugar</label>
+                            <input type="checkbox" name="addOns" value="Sugar" data-price="1.00">
                             <label for="cream">Cream</label>
-                            <input type="checkbox" id="cream" name="cream">
+                            <input type="checkbox" name="addOns" value="Cream" data-price="1.00">
                         </fieldset>
 
             <fieldset>
                 <legend>Modality</legend>
 
                 <label>
-                    <input type="radio" name="dining" value="pickup" required>
+                    <input type="radio" name="diningMethod" value="pickup">
                     Pick-up
                 </label>
                 <label>
-                    <input type="radio" name="dining" value="eat-in" required>
+                    <input type="radio" name="diningMethod" value="eat-in" checked="checked">
                     Eat-in
                 </label>
                 <label>
-                    <input type="radio" name="dining" value="delivery" required>
+                    <input type="radio" name="diningMethod" value="delivery">
                     Delivery
                 </label>
                 <legend>City</legend>
 
                 <label>
-                    <input type="radio" name="city" value="Corvallis" required>
+                    <input type="radio" name="city" value="Corvallis" checked="checked">
                     Corvallis
                 </label>
                 <label>
-                    <input type="radio" name="city" value="New York City" required>
+                    <input type="radio" name="city" value="New York City">
                     New York City
                 </label>
                 <label>
-                    <input type="radio" name="city" value="Dublin" required>
+                    <input type="radio" name="city" value="Dublin">
                     Dublin
                 </label>
+
+                    <input type="hidden" name="orderJson" id="orderJson" value="[]">
+                    <input type="hidden" name="taxRate" id="taxRate" value="0">
 
                       <!-- Add radio buttons for your other cities -->
                         </fieldset>

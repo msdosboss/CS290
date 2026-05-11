@@ -1,0 +1,250 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width, initial-scale=1.0">
+        <title>Byte Bistro</title>
+        <link rel="stylesheet" href="styles/style.css">
+        <link rel="stylesheet" href="styles/style-custom-toddjac.css">
+        <link rel="stylesheet" href="styles/style-menu-toddjac.css">
+        <script src="js/process-orders.js" defer></script>
+        <script src="js/menu-interact.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <h1>Byte Bistro</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu-order.html" class=active>Menu-Order</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <div class="main-layout">
+                <section class="menu-section">
+                    <h2>Entrées</h2>
+                    <section class="menu-grid entree-grid">
+                        <div class="menu-item" data-category="entree" data-name="Recursive Ravioli" data-price="10.00">
+                            <img src="images/rav.jpg" alt="Recursive Ravioli">
+                            <h3>Recursive Ravioli</h3>
+                            <p>Cheesy ravi in tomato sauce</p>
+                            <p class="price">$10.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="entree" data-name="Shepherd Pie" data-price="12.00">
+                            <img src="images/shepherdPie.jpg" alt="Shepherd Pie">
+                            <h3>Shepherd Pie</h3>
+                            <p>Lamb with corn and carrots, topped with mashed potatoes</p>
+                            <p class="price">$12.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="entree" data-name="Chicken Soup" data-price="9.00">
+                            <img src="images/chickenSoup.jpg" alt="Chicken Soup">
+                            <h3>Chicken Soup</h3>
+                            <p>Soupp with chicken, carrots, and peas</p>
+                            <p class="price">$9.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="entree" data-name="Chicken Alfredo" data-price="15.50">
+                            <img src="images/chickenAlfredo.webp" alt="Chicken Alfredo">
+                            <h3>Chicken Alfredo</h3>
+                            <p>Fettuccine noodles with chicken and alfredo sauce</p>
+                            <p class="price">$15.50</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="entree" data-name="Spaghetti" data-price="15.00">
+                            <img src="images/spaghetti.webp" alt="Spaghetti">
+                            <h3>Spaghetti</h3>
+                            <p>Spaghetti noodles with tomato sauce and ground beef</p>
+                            <p class="price">$15.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <h2>Beverages</h2>
+                    <section class="menu-grid beverage-grid">
+                        <div class="menu-item" data-category="beverage" data-name="Lemonade" data-price="3.00">
+                            <img src="images/lemonade.webp" alt="Lemonade">
+                            <h3>Lemonade</h3>
+                            <p>Lemonade</p>
+                            <p class="price">$3.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="beverage" data-name="Coke" data-price="1.00">
+                            <img src="images/coke.jpg" alt="Lemonade">
+                            <h3>Coke</h3>
+                            <p>Coke</p>
+                            <p class="price">$1.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="beverage" data-name="Coffee" data-price="2.00">
+                            <img src="images/coffee.jpg" alt="Coffee">
+                            <h3>Coffee</h3>
+                            <p>Coffee</p>
+                            <p class="price">$3.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <h2>Desserts</h2>
+                    <section class="menu-grid dessert-grid">
+                        <div class="menu-item" data-category="dessert" data-name="Waffle Dessert" data-price="7.00">
+                            <img src="images/WaffleDessert.jpg" alt="Waffle Dessert">
+                            <h3>Waffle Dessert</h3>
+                            <p>Waffle Dessert</p>
+                            <p class="price">$7.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="dessert" data-name="Chocolate Chip Cookie" data-price="2.00">
+                            <img src="images/chocolateChipCookie.jpg" alt="Chocolate Chip Cookie">
+                            <h3>Chocolate Chip Cookie</h3>
+                            <p>Cookie with chocolate</p>
+                            <p class="price">$2.00</p>
+
+                            <div class="input-controls">
+                                <input type="number" class="qty-input" min="1" style="display: none;">
+                                <button class="confirm-btn" style="display: none;">✔</button>
+                                <button class="remove-btn" style="display: none;">✖</button>
+                            </div>
+                        </div>
+                </section>
+            </section>
+                <aside class="side-bar">
+                    <section class="live-order">
+                        <h2>Live Order</h2>
+
+                        <h3>Entrées</h3>
+                        <ul id="entree-list"></ul>
+
+                        <h3>Beverages</h3>
+                        <ul id="beverage-list"></ul>
+
+                        <h3>Desserts</h3>
+                        <ul id="dessert-list"></ul>
+
+                        <pre id="receiptOutput"></pre>
+                        <button id="previewBtn">Preview</button>
+                           <form method="post" action="https://web.engr.oregonstate.edu/~toddjac/CS290/hw4/menu-order.php" target=_blank>
+                        <fieldset>
+                            <legend>Personal Information</legend>
+                            <p>
+                                <label for="name">Name</label>
+                                <input type="text" id="customerName" name="name" placeholder="Jane Doe" required>
+                                <label for="email">Email: </label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                                <label for="phone">Phone (Optional): </label>
+                                <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+                            </p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Add-ons</legend>
+                            <label for="Sugar">Sugar</label>
+                            <input type="checkbox" name="addOns" value="Sugar" data-price="1.00">
+                            <label for="cream">Cream</label>
+                            <input type="checkbox" name="addOns" value="Cream" data-price="1.00">
+                        </fieldset>
+
+            <fieldset>
+                <legend>Modality</legend>
+
+                <label>
+                    <input type="radio" name="diningMethod" value="pickup">
+                    Pick-up
+                </label>
+                <label>
+                    <input type="radio" name="diningMethod" value="eat-in" checked="checked">
+                    Eat-in
+                </label>
+                <label>
+                    <input type="radio" name="diningMethod" value="delivery">
+                    Delivery
+                </label>
+                <legend>City</legend>
+
+                <label>
+                    <input type="radio" name="city" value="Corvallis" checked="checked">
+                    Corvallis
+                </label>
+                <label>
+                    <input type="radio" name="city" value="New York City">
+                    New York City
+                </label>
+                <label>
+                    <input type="radio" name="city" value="Dublin">
+                    Dublin
+                </label>
+
+                    <input type="hidden" name="orderJson" id="orderJson" value="[]">
+                    <input type="hidden" name="taxRate" id="taxRate" value="0">
+
+                      <!-- Add radio buttons for your other cities -->
+                        </fieldset>
+                        <label for="tipPercent">Tip:</label>
+                        <select id="tipPercent" name="tipPercent">
+                            <option value="0">No tip</option>
+                            <option value="10">10%</option>
+                            <option value="15" selected>15%</option>
+                            <option value="20">20%</option>
+                            <option value="25">25%</option>
+                            <option value="30">30%</option>
+                        </select>
+                        <input type="submit" value="Place Order">
+                    </form>
+                    </section>
+                </aside>
+            </div>
+        </main>
+        <footer>
+            <p>Phone Number: 123-456-7890</p>
+            <p>&copy; GPL 3</p>
+            <p>Website Created by Jacob Todd</p>
+        </footer>
+    </body>
+</html>
