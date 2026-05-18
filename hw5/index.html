@@ -6,6 +6,8 @@
         <title>Byte Bistro</title>
         <link rel="stylesheet" href="styles/style.css">
         <link rel="stylesheet" href="styles/style-custom-toddjac.css">
+        <link rel="stylesheet" href="styles/weather-map-style.css">
+        <script src="js/weather-time.js" defer></script>
     </head>
     <body>
         <header>
@@ -25,13 +27,19 @@
 
             <div class="info-container">
                 <div class="hours-display">
+                    <h3 id="current-time">Current Time 12:00 PM - Bistro is Open</h3>
                     <h3>Hours & Delivery</h3>
                     <p>HOUR INFO</p>
-                    <ul>
+                    <ul id="hours-list">
                         <li>Monday-Thursday 10am-5pm</li>
                         <li>Friday-Saturday 10am-4pm</li>
                         <li>Sunday 11am-3pm</li>
                     </ul>
+                    <div class="weather-display">
+                        <img id="weather-icon" src="images/cloudy-1-day.svg" alt="Weather Icon">
+                        <span id="temperature">72°F</span>
+                        <div id="patio-status">🌞 Patio is open!</div>
+                    </div>
                 </div>
                 <div class="map-display">
                     <input type="radio" name="city" id="city-city1" checked>
@@ -40,34 +48,14 @@
                     <label for="city-city2">Ireland</label>
                     <input type="radio" name="city" id="city-city3">
                     <label for="city-city3">New York</label>
-                    <div class="map-box city1-box">
-                        <div class="map-label">987 Easy Street, Corvallis</div>
-                        <!--
-                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
-                        -->
-                        <a href="https://www.google.com/maps/d/u/1/edit?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&usp=sharing" target="_blank">
-                            <img src="images/map-city1.png" alt="Map of Corvallis" class="city-map">
-                        </a>
+                    <div class="map-box">
+                        <div class="map-label" id="map-address">123 Functional Lane, Corvallis OR</div>
+                            <a id="map-link" href="#" target="_blank">
+                                <img id="map-image" src="images/map-city1.png" alt="Map" class="city-map">
+                            </a>
                     </div>
-                    <div class="map-box city2-box">
-                        <div class="map-label">123 Aungier st, Dublin</div>
-                        <!--
-                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
-                        -->
-                        <a href="https://www.google.com/maps/d/u/1/edit?mid=1vY0fASoZAUlQidHLbk4lyezLAoOCXEw&usp=sharing" target="_blank">
-                            <img src="images/map-city2.png" alt="Map of Dublin" class="city-map">
-                        </a>
-                    </div>
-                    <div class="map-box city3-box">
-                        <div class="map-label">123 Time Square New York, New York</div>
-                        <!--
-                        <iframe src="https://www.google.com/maps/d/u/1/embed?mid=14BTJkRmjqRpR0ZCnt5M0801G_dNsZ9I&ehbc=2E312F" width="640" height="480"></iframe>
-                        -->
-                        <a href="https://www.google.com/maps/d/u/1/edit?mid=1NavMbSEWviNd51UCgGXdp5cxTmjLfcQ&usp=sharing" target="_blank">
-                            <img src="images/map-city3.png" alt="Map of New York" class="city-map">
-                        </a>
-                    </div>
-                </div>
+
+               </div>
             </div>
 
         </main>
